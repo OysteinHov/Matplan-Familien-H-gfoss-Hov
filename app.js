@@ -83,6 +83,12 @@ function dayNames() { return DAGER.filter((_, i) => i !== Number(S.fridag)); }
 function n0(x) { return Math.round(x).toLocaleString('nb-NO'); }
 function fmtAmount(key, g, shop) {
   const i = ING[key];
+  if (i.pk) {
+    const n = Math.round(g / i.pk * 10) / 10;
+    const navn = i.pkNavn || 'pk';
+    const tot = g >= 1000 ? (g / 1000).toLocaleString('nb-NO') + ' kg' : Math.round(g) + ' g';
+    return shop ? `${String(n).replace('.', ',')} ${navn} à ${i.pk} g (${tot})` : `${String(n).replace('.', ',')} ${navn} (${tot})`;
+  }
   if (i.unit) {
     const u = g / i.per;
     const n = shop ? Math.max(1, Math.ceil(u - 0.15)) : Math.max(0.5, Math.round(u * 2) / 2);

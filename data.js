@@ -4,20 +4,22 @@
 // c = karbohydrater, f = fett). Mengder i oppskriftene er gram per voksen.
 // basis: true  = regnes som noe dere har hjemme (kan endres i appen).
 // unit/per     = vises som stykk/fedd/dl i handlelisten (per = gram per enhet).
+// pk           = pakkestørrelse i gram (fra Oda). Oppskriftene bruker alltid
+//                hele pakker til 2 voksne, så det ikke blir noe til overs.
 // ============================================================
 
 const ING = {
   // Kjøtt og fisk
-  kylling:     { n: 'Kyllingfilet', kat: 'Kjøtt og fisk', k: 105, p: 23, c: 0, f: 1.5 },
-  deig:        { n: 'Karbonadedeig (ca. 5 % fett)', kat: 'Kjøtt og fisk', k: 125, p: 21, c: 0, f: 5 },
-  bacon:       { n: 'Bacon i terninger', kat: 'Kjøtt og fisk', k: 300, p: 14, c: 1, f: 27 },
-  torsk:       { n: 'Torskefilet', kat: 'Kjøtt og fisk', k: 80, p: 18, c: 0, f: 0.7 },
-  fiskeboller: { n: 'Fiskeboller (avrent vekt)', kat: 'Kjøtt og fisk', k: 70, p: 6.5, c: 5, f: 2.8 },
-  reker:       { n: 'Reker, pillede (frosne)', kat: 'Kjøtt og fisk', k: 70, p: 16, c: 0, f: 0.8 },
+  kylling:     { n: 'Kyllingfilet', kat: 'Kjøtt og fisk', k: 105, p: 23, c: 0, f: 1.5, pk: 400 },
+  deig:        { n: 'Karbonadedeig (ca. 5 % fett)', kat: 'Kjøtt og fisk', k: 125, p: 21, c: 0, f: 5, pk: 400 },
+  bacon:       { n: 'Bacon i terninger', kat: 'Kjøtt og fisk', k: 300, p: 14, c: 1, f: 27, pk: 180 },
+  torsk:       { n: 'Torskefilet', kat: 'Kjøtt og fisk', k: 80, p: 18, c: 0, f: 0.7, pk: 400 },
+  fiskeboller: { n: 'Fiskeboller', kat: 'Kjøtt og fisk', k: 70, p: 6.5, c: 5, f: 2.8, pk: 800, pkNavn: 'boks' },
+  reker:       { n: 'Reker, pillede', kat: 'Kjøtt og fisk', k: 70, p: 16, c: 0, f: 0.8, pk: 200 },
 
   // Meieri og egg
-  feta:        { n: 'Fetaost (hel blokk)', kat: 'Meieri og egg', k: 265, p: 14, c: 1, f: 22 },
-  mozzarella:  { n: 'Mozzarella', kat: 'Meieri og egg', k: 240, p: 18, c: 1, f: 18 },
+  feta:        { n: 'Fetaost', kat: 'Meieri og egg', k: 265, p: 14, c: 1, f: 22, pk: 200 },
+  mozzarella:  { n: 'Mozzarella', kat: 'Meieri og egg', k: 240, p: 18, c: 1, f: 18, pk: 125 },
   revetost:    { n: 'Revet ost', kat: 'Meieri og egg', k: 340, p: 27, c: 0, f: 26 },
   parmesan:    { n: 'Parmesan', kat: 'Meieri og egg', k: 400, p: 33, c: 0, f: 29 },
   romme:       { n: 'Lett rømme (10 %)', kat: 'Meieri og egg', k: 120, p: 3, c: 4, f: 10 },
@@ -69,7 +71,7 @@ const ING = {
 const OPPSKRIFTER = [
   {
     id: 'feta', navn: 'Fetaostpasta med kylling', tid: 35,
-    ing: [['pasta', 80], ['feta', 60], ['cherry', 150], ['kylling', 150], ['hvitlok', 5], ['olje', 8], ['spinat', 30]],
+    ing: [['pasta', 50], ['feta', 100], ['cherry', 150], ['kylling', 200], ['hvitlok', 5], ['olje', 3], ['spinat', 30]],
     steg: [
       'Sett ovnen på 200 °C.',
       'Legg cherrytomater, hvitløk og olje i en ildfast form. Legg fetaosten hel i midten, strø over pepper og oregano. Stek i ca. 30 min.',
@@ -80,7 +82,7 @@ const OPPSKRIFTER = [
   },
   {
     id: 'bolognese', navn: 'Spagetti og kjøttdeig', tid: 30,
-    ing: [['pasta', 85], ['deig', 190], ['knust', 200], ['lok', 60], ['hvitlok', 5], ['revetost', 15], ['olje', 5]],
+    ing: [['pasta', 80], ['deig', 200], ['knust', 200], ['lok', 60], ['hvitlok', 5], ['revetost', 15], ['olje', 5]],
     steg: [
       'Hakk løk og hvitløk og fres dem myke i olje.',
       'Tilsett kjøttdeigen og stek til den er brun. Krydre med salt, pepper og gjerne oregano.',
@@ -91,7 +93,7 @@ const OPPSKRIFTER = [
   },
   {
     id: 'mozzapasta', navn: 'Kylling og mozzarella med pasta', tid: 35,
-    ing: [['pasta', 85], ['kylling', 160], ['mozzarella', 60], ['knust', 150], ['spinat', 50], ['olje', 5], ['hvitlok', 5]],
+    ing: [['pasta', 75], ['kylling', 200], ['mozzarella', 62.5], ['knust', 150], ['spinat', 50], ['olje', 3], ['hvitlok', 5]],
     steg: [
       'Sett ovnen på 220 °C og kok pastaen.',
       'Stek kyllingen i biter i olje med hvitløk, salt og pepper.',
@@ -101,7 +103,7 @@ const OPPSKRIFTER = [
   },
   {
     id: 'gochujang', navn: 'Gochujang-pasta med kjøttdeig', tid: 25,
-    ing: [['pasta', 90], ['deig', 170], ['gochujang', 25], ['creme', 40], ['lok', 50], ['hvitlok', 5], ['soya', 10]],
+    ing: [['pasta', 80], ['deig', 200], ['gochujang', 25], ['creme', 40], ['lok', 50], ['hvitlok', 5], ['soya', 10]],
     steg: [
       'Kok pastaen. Ta vare på en kopp pastavann.',
       'Fres hakket løk og hvitløk, og stek kjøttdeigen brun.',
@@ -131,7 +133,7 @@ const OPPSKRIFTER = [
   },
   {
     id: 'enchiladas', navn: 'Kyllingenchiladas', tid: 40,
-    ing: [['tortilla', 80], ['kylling', 160], ['kidney', 60], ['paprika', 50], ['tacosaus', 80], ['revetost', 30], ['romme', 30], ['tacokrydder', 6]],
+    ing: [['tortilla', 80], ['kylling', 200], ['kidney', 60], ['paprika', 50], ['tacosaus', 80], ['revetost', 25], ['romme', 30], ['tacokrydder', 6]],
     steg: [
       'Sett ovnen på 200 °C.',
       'Stek kyllingbiter med tacokrydder. Bland inn kidneybønner, paprika og halvparten av tacosausen.',
@@ -141,7 +143,7 @@ const OPPSKRIFTER = [
   },
   {
     id: 'fiskeboller', navn: 'Fiskeboller i karrisaus med reker og ris', tid: 25,
-    ing: [['fiskeboller', 300], ['reker', 120], ['ris', 70], ['melk', 150], ['mel', 10], ['smor', 10], ['karri', 3], ['gulrot', 50]],
+    ing: [['fiskeboller', 400], ['reker', 100], ['ris', 60], ['melk', 100], ['mel', 10], ['smor', 10], ['karri', 3], ['gulrot', 50]],
     steg: [
       'Kok risen.',
       'Smelt smør, rør inn mel og karri. Spe med melk og litt kraft fra fiskebolleboksen under omrøring.',
@@ -151,7 +153,7 @@ const OPPSKRIFTER = [
   },
   {
     id: 'koreansk', navn: 'Koreansk kjøttdeig med ris og egg', tid: 25,
-    ing: [['ris', 75], ['deig', 180], ['brokkoli', 150], ['egg', 60], ['soya', 15], ['sesamolje', 5], ['hvitlok', 5], ['gochujang', 10]],
+    ing: [['ris', 70], ['deig', 200], ['brokkoli', 150], ['egg', 60], ['soya', 15], ['sesamolje', 5], ['hvitlok', 5], ['gochujang', 10]],
     steg: [
       'Kok risen.',
       'Stek kjøttdeigen med hvitløk. Rør inn soyasaus, gochujang og sesamolje.',
@@ -172,17 +174,17 @@ const OPPSKRIFTER = [
   },
   {
     id: 'carbonara', navn: 'Carbonara med kylling og erter', tid: 25,
-    ing: [['pasta', 85], ['kylling', 130], ['bacon', 30], ['egg', 60], ['parmesan', 15], ['erter', 60]],
+    ing: [['pasta', 80], ['kylling', 200], ['egg', 60], ['parmesan', 15], ['erter', 60]],
     steg: [
       'Kok pastaen. Legg erterne i kjelen det siste minuttet.',
-      'Stek bacon sprøtt, og stek kyllingbiter gjennom i samme panne.',
+      'Stek kyllingbiter gjennom i en panne med salt og pepper.',
       'Visp sammen egg og revet parmesan.',
       'Ta pannen av varmen. Vend inn pasta og erter, og deretter eggeblandingen. Rør raskt så det blir en kremet saus (ikke eggerøre). Spe med litt pastavann.',
     ],
   },
   {
     id: 'burritobowl', navn: 'Taco-risbolle med kylling', tid: 25,
-    ing: [['ris', 65], ['kylling', 180], ['tacokrydder', 6], ['kidney', 60], ['mais', 50], ['tacosaus', 50], ['revetost', 20], ['romme', 30], ['avokado', 40]],
+    ing: [['ris', 60], ['kylling', 200], ['tacokrydder', 6], ['kidney', 60], ['mais', 50], ['tacosaus', 50], ['revetost', 20], ['romme', 30], ['avokado', 35]],
     steg: [
       'Kok risen.',
       'Stek kyllingbiter med tacokrydder.',
@@ -192,7 +194,7 @@ const OPPSKRIFTER = [
   },
   {
     id: 'chili', navn: 'Chili con carne med ris', tid: 35,
-    ing: [['ris', 65], ['deig', 180], ['kidney', 80], ['knust', 200], ['lok', 60], ['paprika', 60], ['romme', 30], ['tacokrydder', 6]],
+    ing: [['ris', 65], ['deig', 200], ['kidney', 80], ['knust', 200], ['lok', 60], ['paprika', 60], ['romme', 30], ['tacokrydder', 6]],
     steg: [
       'Kok risen.',
       'Fres løk og paprika, og stek kjøttdeigen brun. Krydre med tacokrydder (eller chili, spisskummen og paprika).',
@@ -202,13 +204,13 @@ const OPPSKRIFTER = [
   },
   {
     id: 'torsk', navn: 'Torsk med bacon, poteter og gulrøtter', tid: 30,
-    ing: [['torsk', 250], ['poteter', 300], ['smor', 20], ['bacon', 20], ['gulrot', 100]],
+    ing: [['torsk', 200], ['poteter', 250], ['smor', 5], ['bacon', 90], ['gulrot', 100]],
     steg: [
       'Kok potetene.',
       'Kok gulrøttene de siste 10 minuttene.',
       'Stek bacon sprøtt. Ta det ut av pannen.',
       'Stek torsken i smør i 3–4 min på hver side, eller til den flaker seg. Salt og pepper.',
-      'Server med bacon og smeltet smør over.',
+      'Server med baconet og stekefettet over.',
     ],
   },
 ];
