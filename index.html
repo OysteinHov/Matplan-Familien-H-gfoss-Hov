@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matplan</title>
+<meta name="theme-color" content="#2F6B4F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Matplan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --bg: #FBF7F2; --card: #fff; --ink: #1E1E1E; --muted: #6B645C;
+    --acc: #2F6B4F; --acc2: #E8F0EB; --line: #E9E2D8; --low: #FBEBDD;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  header { padding: calc(16px + env(safe-area-inset-top)) 16px 4px; max-width: 640px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 24px; }
+  #sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  main { padding: 4px 12px 12px; max-width: 640px; margin: 0 auto; }
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff;
+    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+  }
+  nav button { flex: 1; border: 0; background: none; padding: 9px 4px 11px; font: inherit; font-size: 12px; color: var(--muted); }
+  nav button .i { display: block; font-size: 20px; line-height: 1.3; }
+  nav button.on { color: var(--acc); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 10px 0; }
+  .day { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tag { background: var(--acc2); color: var(--acc); border-radius: 99px; padding: 2px 8px; font-size: 11px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+  .name { font-size: 18px; font-weight: 600; margin: 4px 0 10px; }
+  .macros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .m { background: var(--acc2); border-radius: 8px; padding: 6px 2px; text-align: center; }
+  .m b { display: block; font-size: 15px; }
+  .m span { font-size: 11px; color: var(--muted); }
+  .m.low { background: var(--low); }
+  .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; color: var(--ink); }
+  .btn.pri { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 600; }
+  .btn.on { background: var(--acc2); border-color: var(--acc); color: var(--acc); font-weight: 600; }
+  .lbl { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .rate { display: flex; gap: 4px; margin-top: 6px; }
+  .rate button { flex: 1; min-width: 0; padding: 8px 0; border: 1px solid var(--line); background: #fff; border-radius: 7px; font: inherit; font-size: 13px; color: var(--ink); }
+  .rate button.on { background: var(--acc); color: #fff; border-color: var(--acc); font-weight: 600; }
+  details summary { cursor: pointer; color: var(--acc); font-size: 14px; margin-top: 12px; font-weight: 600; }
+  ul.ing, ol.steps { padding-left: 20px; margin: 8px 0; font-size: 14px; line-height: 1.55; }
+  h2 { font-size: 13px; margin: 20px 4px 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .list { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; }
+  .list label { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .list label:last-child { border-bottom: 0; }
+  .list label.done span:first-of-type { text-decoration: line-through; color: var(--muted); }
+  .list input { width: 20px; height: 20px; accent-color: var(--acc); flex: none; }
+  .qty { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .small { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  select { font: inherit; font-size: 15px; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Ukens middager</h1>
+  <div id="sub"></div>
+</header>
+<main id="view"></main>
+<nav>
+  <button data-tab="uke" class="on"><span class="i">🍽️</span>Uke</button>
+  <button data-tab="handle"><span class="i">🛒</span>Handleliste</button>
+  <button data-tab="retter"><span class="i">⭐</span>Retter</button>
+  <button data-tab="innst"><span class="i">⚙️</span>Innstillinger</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
