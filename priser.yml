@@ -1,0 +1,31 @@
+# Henter priser fra Oda og Kassalapp hver lordag morgen og lagrer dem i prices.json.
+# Kan ogsa startes for hand: Actions -> "Oppdater priser" -> "Run workflow".
+name: Oppdater priser
+
+on:
+  schedule:
+    - cron: '0 5 * * 6'   # lordag kl. 06/07 norsk tid
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  priser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hent priser
+        shell: pwsh
+        env:
+          KASSAL_TOKEN: ${{ secrets.KASSAL_TOKEN }}
+        run: ./priser/hent-priser.ps1
+
+      - name: Lagre prices.json
+        run: |
+          git config user.name "prisbot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git diff --cached --quiet || git commit -m "Oppdater priser"
+          git push
