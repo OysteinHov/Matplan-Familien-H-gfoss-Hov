@@ -1,0 +1,1020 @@
+{
+    "oppdatert":  "2026-12-18T17:06:17",
+    "kilde":  "Oda (oda.com) og Kassalapp (kassal.app)",
+    "butikker":  [
+                     "Bunnpris",
+                     "Europris",
+                     "Joker",
+                     "Kiwi",
+                     "Meny",
+                     "Oda",
+                     "Spar"
+                 ],
+    "varer":  {
+                  "kylling":  {
+                                  "Oda":  {
+                                              "navn":  "Ytterøy Kyllingfilet naturell Saktevoksende kylling, Saktevoksende kylling, 400 g",
+                                              "pris":  90.9,
+                                              "g":  400,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18",
+                                              "id":  66899
+                                          },
+                                  "Joker":  {
+                                                "navn":  "Kyllingfilet 460g Prior",
+                                                "pris":  109,
+                                                "g":  460,
+                                                "avvik":  true,
+                                                "dato":  "2026-12-18"
+                                            },
+                                  "Bunnpris":  {
+                                                   "navn":  "KYLLINGFILET 460g prior",
+                                                   "pris":  99.9,
+                                                   "g":  460,
+                                                   "avvik":  true,
+                                                   "dato":  "2026-12-18"
+                                               },
+                                  "Meny":  {
+                                               "navn":  "Kyllingfilet 460g Prior",
+                                               "pris":  99,
+                                               "g":  460,
+                                               "avvik":  true,
+                                               "dato":  "2026-12-18"
+                                           },
+                                  "Spar":  {
+                                               "navn":  "Kyllingfilet 460g Prior",
+                                               "pris":  99.9,
+                                               "g":  460,
+                                               "avvik":  true,
+                                               "dato":  "2026-12-18"
+                                           }
+                              },
+                  "deig":  {
+                               "Oda":  {
+                                           "navn":  "Gilde Karbonadedeig 100% storfe uten salt og vann 5% fett, 5% fett, 400 g",
+                                           "pris":  102.5,
+                                           "g":  400,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18",
+                                           "id":  70184
+                                       },
+                               "Joker":  {
+                                             "navn":  "Karbonadedeig 5% u/salt og Vann 400g Folkets",
+                                             "pris":  99.9,
+                                             "g":  400,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                               "Bunnpris":  {
+                                                "navn":  "KARBONADEDEIG Storfe u/salt og vann 5% 400g gilde",
+                                                "pris":  97.9,
+                                                "g":  400,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                               "Meny":  {
+                                            "navn":  "Karbonadedeig u/salt og Vann 400g Gilde",
+                                            "pris":  109,
+                                            "g":  400,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        },
+                               "Spar":  {
+                                            "navn":  "Karbonadedeig 5% u/salt og Vann 400g Spar",
+                                            "pris":  96.9,
+                                            "g":  400,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        }
+                           },
+                  "bacon":  {
+                                "Oda":  {
+                                            "navn":  "Gilde Smårettbacon, 180 g",
+                                            "pris":  57.9,
+                                            "g":  180,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  517
+                                        },
+                                "Spar":  {
+                                             "navn":  "Bacon i Terninger 250g Ringdal",
+                                             "pris":  39.9,
+                                             "g":  250,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         }
+                            },
+                  "torsk":  {
+                                "Oda":  {
+                                            "navn":  "Domstein Torskefilet uten skinn Fersk, Fersk, ca. 400 g",
+                                            "pris":  209.9,
+                                            "g":  400,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  30050
+                                        },
+                                "Joker":  {
+                                              "navn":  "Torskefilet Blokk u/skinn\u0026ben 400g Msc First Price",
+                                              "pris":  69.9,
+                                              "g":  400,
+                                              "avvik":  true,
+                                              "dato":  "2026-12-18"
+                                          },
+                                "Bunnpris":  {
+                                                 "navn":  "TORSKEFILET BLOKK U/SKINN OG BEN 400G FIRST PRICE",
+                                                 "pris":  57.9,
+                                                 "g":  400,
+                                                 "avvik":  true,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                "Meny":  {
+                                             "navn":  "Torskefilet Blokk u/skinn\u0026ben 400g Msc First Price",
+                                             "pris":  57.9,
+                                             "g":  400,
+                                             "avvik":  true,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Spar":  {
+                                             "navn":  "Torskefilet Blokk u/skinn\u0026ben 400g Msc First Price",
+                                             "pris":  57.9,
+                                             "g":  400,
+                                             "avvik":  true,
+                                             "dato":  "2026-12-18"
+                                         }
+                            },
+                  "fiskeboller":  {
+                                      "Oda":  {
+                                                  "navn":  "Vesteraalens Fiskeboller, 800 g",
+                                                  "pris":  45.5,
+                                                  "g":  800,
+                                                  "avvik":  false,
+                                                  "dato":  "2026-12-18",
+                                                  "id":  20890
+                                              },
+                                      "Joker":  {
+                                                    "navn":  "Vesteraalens Fiskeboller i Kraft 800g Vesterålens",
+                                                    "pris":  69.9,
+                                                    "g":  800,
+                                                    "avvik":  false,
+                                                    "dato":  "2026-12-18"
+                                                },
+                                      "Bunnpris":  {
+                                                       "navn":  "FISKEBOLLER I KRAFT 800 g First Price",
+                                                       "pris":  36.9,
+                                                       "g":  800,
+                                                       "avvik":  false,
+                                                       "dato":  "2026-12-18"
+                                                   },
+                                      "Meny":  {
+                                                   "navn":  "Fiskeboller i Kraft 800g First Price",
+                                                   "pris":  36.9,
+                                                   "g":  800,
+                                                   "avvik":  false,
+                                                   "dato":  "2026-12-18"
+                                               },
+                                      "Spar":  {
+                                                   "navn":  "Fiskeboller i Kraft 800g First Price",
+                                                   "pris":  36.9,
+                                                   "g":  800,
+                                                   "avvik":  false,
+                                                   "dato":  "2026-12-18"
+                                               }
+                                  },
+                  "reker":  {
+                                "Oda":  {
+                                            "navn":  "Lerøy Raske reker Spiseklare, Spiseklare, 200 g",
+                                            "pris":  63.5,
+                                            "g":  200,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  70043
+                                        },
+                                "Joker":  {
+                                              "navn":  "Reker Msc Pillede Kokte 150g Fiskemannen",
+                                              "pris":  34.9,
+                                              "g":  150,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                "Meny":  {
+                                             "navn":  "Reker Msc Pillede Kokte 150g Fiskemannen",
+                                             "pris":  34.5,
+                                             "g":  150,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Spar":  {
+                                             "navn":  "Reker Msc Pillede Kokte 150g Fiskemannen",
+                                             "pris":  33.9,
+                                             "g":  150,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         }
+                            },
+                  "feta":  {
+                               "Oda":  {
+                                           "navn":  "Apetina Classic, 200 g",
+                                           "pris":  35.9,
+                                           "g":  200,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18",
+                                           "id":  4480
+                                       },
+                               "Meny":  {
+                                            "navn":  "Fetaost Gresk 200g Kolios",
+                                            "pris":  74.9,
+                                            "g":  200,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        }
+                           },
+                  "mozzarella":  {
+                                     "Oda":  {
+                                                 "navn":  "Valgrande Fersk mozzarella, 125 g",
+                                                 "pris":  21.9,
+                                                 "g":  125,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18",
+                                                 "id":  4384
+                                             }
+                                 },
+                  "revetost":  {
+                                   "Oda":  {
+                                               "navn":  "Prima Lavpris Pizzatopping og gulost Revet, Revet, 500 g",
+                                               "pris":  54.9,
+                                               "g":  500,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18",
+                                               "id":  30076
+                                           },
+                                   "Kiwi":  {
+                                                "navn":  "Synnøve Revet ost 350 g",
+                                                "pris":  39.9,
+                                                "g":  350,
+                                                "avvik":  false,
+                                                "dato":  "2026-11-23"
+                                            },
+                                   "Spar":  {
+                                                "navn":  "Ekte Revet Ost Økonimipk 370g Tine",
+                                                "pris":  68.9,
+                                                "g":  370,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                                   "Bunnpris":  {
+                                                    "navn":  "EKTE REVET OST Økonimipk 370 g tine",
+                                                    "pris":  64.9,
+                                                    "g":  370,
+                                                    "avvik":  false,
+                                                    "dato":  "2026-12-18"
+                                                },
+                                   "Meny":  {
+                                                "navn":  "Ekte Revet Ost Økonimipk 370g Tine",
+                                                "pris":  71.9,
+                                                "g":  370,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                                   "Joker":  {
+                                                 "navn":  "Ekte Revet Ost Økonimipk 370g Tine",
+                                                 "pris":  69.9,
+                                                 "g":  370,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             }
+                               },
+                  "parmesan":  {
+                                   "Oda":  {
+                                               "navn":  "Delivida Grana Padano Gourmetbit 12 mnd, Maks 10 per kunde, 12 mnd, 125 g",
+                                               "pris":  47.9,
+                                               "g":  125,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18",
+                                               "id":  69651
+                                           },
+                                   "Meny":  {
+                                                "navn":  "Parmesan Stick 12mnd 125g Parmareggio Reggiano",
+                                                "pris":  79.9,
+                                                "g":  125,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            }
+                               },
+                  "romme":  {
+                                "Oda":  {
+                                            "navn":  "Q Q-lettrømme 17%, 17%, 300 g",
+                                            "pris":  20.5,
+                                            "g":  300,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  3697
+                                        },
+                                "Joker":  {
+                                              "navn":  "Lettrømme 17% 300g Tine",
+                                              "pris":  25.9,
+                                              "g":  300,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                "Bunnpris":  {
+                                                 "navn":  "LETTRØMME 17% 300g Q-Meieriene",
+                                                 "pris":  20,
+                                                 "g":  300,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                "Meny":  {
+                                             "navn":  "Lettrømme 17% 300g Tine",
+                                             "pris":  25.9,
+                                             "g":  300,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Spar":  {
+                                             "navn":  "Lettrømme 17% 300g Tine",
+                                             "pris":  25.9,
+                                             "g":  300,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         }
+                            },
+                  "creme":  {
+                                "Oda":  {
+                                            "navn":  "Q Lett Crème fraîche 17% fett, 17% fett, 300 g",
+                                            "pris":  30.5,
+                                            "g":  300,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  64626
+                                        },
+                                "Joker":  {
+                                              "navn":  "Creme Fraiche Lett 17% 300g Tine",
+                                              "pris":  34.9,
+                                              "g":  300,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                "Bunnpris":  {
+                                                 "navn":  "CREME FRAICHE LETT 300 g 18% Tine",
+                                                 "pris":  33.9,
+                                                 "g":  300,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                "Meny":  {
+                                             "navn":  "Crème Fraîche Lett 17% 300g Q",
+                                             "pris":  31.9,
+                                             "g":  300,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Spar":  {
+                                             "navn":  "Creme Fraiche Lett 17% 300g Tine",
+                                             "pris":  26.9,
+                                             "g":  300,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         }
+                            },
+                  "melk":  {
+                               "Oda":  {
+                                           "navn":  "Tine Lettmelk 0,5%, 0,5%, 1 l",
+                                           "pris":  19.5,
+                                           "g":  1000,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18",
+                                           "id":  446
+                                       },
+                               "Kiwi":  {
+                                            "navn":  "Lettmelk 1% 1,75l Q",
+                                            "pris":  31.4,
+                                            "g":  1750,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        },
+                               "Spar":  {
+                                            "navn":  "Lettmelk 0,5% 1,75l Tine",
+                                            "pris":  33.9,
+                                            "g":  1750,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        },
+                               "Bunnpris":  {
+                                                "navn":  "TINE LETTMELK 0.5% 1.75L",
+                                                "pris":  33.9,
+                                                "g":  1750,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                               "Meny":  {
+                                            "navn":  "Lettmelk 0,5% 1,75l Q",
+                                            "pris":  33.9,
+                                            "g":  1750,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        },
+                               "Joker":  {
+                                             "navn":  "Lettmelk 0,5% 1,75l Tine",
+                                             "pris":  37.9,
+                                             "g":  1750,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         }
+                           },
+                  "egg":  {
+                              "Oda":  {
+                                          "navn":  "Prior Frokostegg fra frittgående høner Str L, Str L, 6 stk",
+                                          "pris":  33.9,
+                                          "g":  360,
+                                          "avvik":  false,
+                                          "dato":  "2026-12-18",
+                                          "id":  69366
+                                      },
+                              "Joker":  {
+                                            "navn":  "Egg Frittgående m/L 6pk Prior",
+                                            "pris":  17,
+                                            "g":  360,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        },
+                              "Bunnpris":  {
+                                               "navn":  "SNÅL EGG 6 pk",
+                                               "pris":  31.9,
+                                               "g":  360,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           },
+                              "Meny":  {
+                                           "navn":  "Egg Økologisk m/l/xl 6stk Prior",
+                                           "pris":  34.9,
+                                           "g":  360,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18"
+                                       },
+                              "Spar":  {
+                                           "navn":  "Egg Frittgående 18stk S/M First Price",
+                                           "pris":  59.9,
+                                           "g":  1080,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18"
+                                       }
+                          },
+                  "cherry":  {
+                                 "Oda":  {
+                                             "navn":  "Cherrytomater Vår Laveste Pris Tunisia/ Spania, Vår Laveste Pris Tunisia/ Spania, 250 g",
+                                             "pris":  20.5,
+                                             "g":  250,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18",
+                                             "id":  63848
+                                         }
+                             },
+                  "hvitlok":  {
+                                  "Oda":  {
+                                              "navn":  "Hvitløk 2-3pk, Kina/Spania, 2-3pk, Kina/Spania, 100 g",
+                                              "pris":  13.5,
+                                              "g":  100,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                  "Spar":  {
+                                               "navn":  "Hvitløk 100g pakke",
+                                               "pris":  14.9,
+                                               "g":  100,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           },
+                                  "Meny":  {
+                                               "navn":  "Hvitløk 100g pakke",
+                                               "pris":  14.9,
+                                               "g":  100,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           },
+                                  "Joker":  {
+                                                "navn":  "Hvitløk 100g pakke",
+                                                "pris":  15.9,
+                                                "g":  100,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            }
+                              },
+                  "lok":  {
+                              "Oda":  {
+                                          "navn":  "Gul Løk Vår Laveste Pris, Norge, Vår Laveste Pris, Norge, 1 kg",
+                                          "pris":  19.9,
+                                          "g":  1000,
+                                          "avvik":  false,
+                                          "dato":  "2026-12-18",
+                                          "id":  19627
+                                      },
+                              "Spar":  {
+                                           "navn":  "Løk Gul 4stk 700g Strømpe",
+                                           "pris":  29.9,
+                                           "g":  750,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18"
+                                       },
+                              "Meny":  {
+                                           "navn":  "Løk Gul 4stk 700g Strømpe",
+                                           "pris":  25.9,
+                                           "g":  750,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18"
+                                       },
+                              "Joker":  {
+                                            "navn":  "Løk Gul 4stk 700g Strømpe",
+                                            "pris":  29.9,
+                                            "g":  750,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        }
+                          },
+                  "paprika":  {
+                                  "Oda":  {
+                                              "navn":  "Stor Paprika Rød 2/3 stk Nederland / Spania, Nederland / Spania, 2 stk",
+                                              "pris":  27.6,
+                                              "g":  450,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18",
+                                              "id":  27626
+                                          },
+                                  "Joker":  {
+                                                "navn":  "Paprika Rød",
+                                                "pris":  17.98,
+                                                "g":  150,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                                  "Bunnpris":  {
+                                                   "navn":  "PAPRIKA RØD",
+                                                   "pris":  20.79,
+                                                   "g":  150,
+                                                   "avvik":  false,
+                                                   "dato":  "2026-12-18"
+                                               },
+                                  "Meny":  {
+                                               "navn":  "Paprika Rød",
+                                               "pris":  17.82,
+                                               "g":  150,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           },
+                                  "Spar":  {
+                                               "navn":  "Paprika Rød",
+                                               "pris":  17.98,
+                                               "g":  150,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           }
+                              },
+                  "brokkoli":  {
+                                   "Oda":  {
+                                               "navn":  "Brokkoli Vår Laveste Pris. Nederland/ Spania, Vår Laveste Pris. Nederland/ Spania, 1 stk",
+                                               "pris":  23.5,
+                                               "g":  400,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18",
+                                               "id":  27256
+                                           },
+                                   "Joker":  {
+                                                 "navn":  "Bama Brokkoli 400g",
+                                                 "pris":  29.9,
+                                                 "g":  400,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                   "Bunnpris":  {
+                                                    "navn":  "BROKKOLI",
+                                                    "pris":  29.9,
+                                                    "g":  400,
+                                                    "avvik":  false,
+                                                    "dato":  "2026-12-18"
+                                                },
+                                   "Meny":  {
+                                                "navn":  "Bama Brokkoli 1 stk à 400g",
+                                                "pris":  32.9,
+                                                "g":  400,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                                   "Spar":  {
+                                                "navn":  "Bama Brokkoli 400g",
+                                                "pris":  28.9,
+                                                "g":  400,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            }
+                               },
+                  "spinat":  {
+                                 "Oda":  {
+                                             "navn":  "Babyspinat Uvasket Italia / Sverige, Uvasket Italia / Sverige, 100 g",
+                                             "pris":  34.3,
+                                             "g":  100,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18",
+                                             "id":  26252
+                                         },
+                                 "Meny":  {
+                                              "navn":  "Babyspinat 65g Grønn\u0026frisk",
+                                              "pris":  24.9,
+                                              "g":  65,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                 "Spar":  {
+                                              "navn":  "Babyspinat 65g Grønn\u0026frisk",
+                                              "pris":  25.9,
+                                              "g":  65,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                 "Kiwi":  {
+                                              "navn":  "Babyspinat 65g Grønn\u0026Frisk",
+                                              "pris":  16.9,
+                                              "g":  65,
+                                              "avvik":  false,
+                                              "dato":  "2026-11-23"
+                                          }
+                             },
+                  "salat":  {
+                                "Oda":  {
+                                            "navn":  "Isbergsalat Vår Laveste pris, Nederland/ Spania, Vår Laveste pris, Nederland/ Spania, 1 stk",
+                                            "pris":  26.5,
+                                            "g":  400,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  39172
+                                        },
+                                "Joker":  {
+                                              "navn":  "Isbergsalat stykk",
+                                              "pris":  29.9,
+                                              "g":  400,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                "Bunnpris":  {
+                                                 "navn":  "ISBERGSALAT",
+                                                 "pris":  25.9,
+                                                 "g":  400,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                "Meny":  {
+                                             "navn":  "Isbergsalat stykk",
+                                             "pris":  32.9,
+                                             "g":  400,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Spar":  {
+                                             "navn":  "Isbergsalat stykk",
+                                             "pris":  34.9,
+                                             "g":  400,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         }
+                            },
+                  "avokado":  {
+                                  "Oda":  {
+                                              "navn":  "Avokado modnet Colombia/ Peru/ Mexico, Colombia/ Peru/ Mexico, 2 stk",
+                                              "pris":  40.5,
+                                              "g":  280,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18",
+                                              "id":  9452
+                                          }
+                              },
+                  "poteter":  {
+                                  "Oda":  {
+                                              "navn":  "Mandelpoteter vår laveste pris Norge, Maks 3 til nedsatt pris, vår laveste pris Norge, 2 kg",
+                                              "pris":  24.9,
+                                              "g":  2000,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18",
+                                              "id":  27048
+                                          }
+                              },
+                  "gulrot":  {
+                                 "Oda":  {
+                                             "navn":  "Gulrøtter 2. Sortering Norge, Norge, 1 kg",
+                                             "pris":  19.9,
+                                             "g":  1000,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18",
+                                             "id":  9212
+                                         },
+                                 "Kiwi":  {
+                                              "navn":  "Gulrot 750g Beger",
+                                              "pris":  19.9,
+                                              "g":  750,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                 "Spar":  {
+                                              "navn":  "Gulrot 1kg pose First Price",
+                                              "pris":  24.9,
+                                              "g":  1000,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                 "Meny":  {
+                                              "navn":  "Gulrot 1kg pose First Price",
+                                              "pris":  19.9,
+                                              "g":  1000,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                 "Joker":  {
+                                               "navn":  "Gulrot 1kg pose First Price",
+                                               "pris":  26.9,
+                                               "g":  1000,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           }
+                             },
+                  "wok":  {
+                              "Oda":  {
+                                          "navn":  "R Norsk Wokblanding, 500 g",
+                                          "pris":  23.5,
+                                          "g":  500,
+                                          "avvik":  false,
+                                          "dato":  "2026-12-18",
+                                          "id":  62054
+                                      },
+                              "Joker":  {
+                                            "navn":  "Wok Zesty Ingefær\u0026lime 450g Findus",
+                                            "pris":  59.9,
+                                            "g":  450,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        },
+                              "Bunnpris":  {
+                                               "navn":  "WOK MIX 425 g Eldorado",
+                                               "pris":  25.9,
+                                               "g":  425,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           },
+                              "Meny":  {
+                                           "navn":  "Wok Mix 425g Eldorado",
+                                           "pris":  25.5,
+                                           "g":  425,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18"
+                                       },
+                              "Spar":  {
+                                           "navn":  "Wok Mix 425g Eldorado",
+                                           "pris":  24.9,
+                                           "g":  425,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18"
+                                       }
+                          },
+                  "erter":  {
+                                "Oda":  {
+                                            "navn":  "Erter, Maks 3 til nedsatt pris, 500 g",
+                                            "pris":  9.9,
+                                            "g":  500,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  67495
+                                        },
+                                "Kiwi":  {
+                                             "navn":  "Erter 350g First Price",
+                                             "pris":  14.9,
+                                             "g":  350,
+                                             "avvik":  false,
+                                             "dato":  "2026-11-24"
+                                         },
+                                "Spar":  {
+                                             "navn":  "Erter 350g First Price",
+                                             "pris":  6.9,
+                                             "g":  300,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Bunnpris":  {
+                                                 "navn":  "ERTER 350G FIRST PRICE",
+                                                 "pris":  14.9,
+                                                 "g":  350,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                "Meny":  {
+                                             "navn":  "Erter 350g First Price",
+                                             "pris":  6.9,
+                                             "g":  300,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Joker":  {
+                                              "navn":  "Erter Grønne Ekstra Fine 690g Kedainiu",
+                                              "pris":  39.9,
+                                              "g":  690,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          }
+                            },
+                  "knust":  {
+                                "Oda":  {
+                                            "navn":  "R Grovhakkede tomater, 400 g",
+                                            "pris":  9.9,
+                                            "g":  400,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18",
+                                            "id":  8474
+                                        },
+                                "Bunnpris":  {
+                                                 "navn":  "TOMATER HAKKEDE 390g first price",
+                                                 "pris":  7.9,
+                                                 "g":  390,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                "Europris":  {
+                                                 "navn":  "Tomater grovhakkede 400 g, Taste of Nature",
+                                                 "pris":  13.9,
+                                                 "g":  400,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                "Spar":  {
+                                             "navn":  "Tomater Hakkede 390g First Price",
+                                             "pris":  7.9,
+                                             "g":  390,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Meny":  {
+                                             "navn":  "Tomater Hakkede 390g First Price",
+                                             "pris":  7.9,
+                                             "g":  390,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                                "Joker":  {
+                                              "navn":  "Tomater Hakkede 390g First Price",
+                                              "pris":  9.9,
+                                              "g":  390,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          }
+                            },
+                  "kidney":  {
+                                 "Oda":  {
+                                             "navn":  "R Kidneybønner, 400 g",
+                                             "pris":  8.6,
+                                             "g":  400,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18",
+                                             "id":  66137
+                                         },
+                                 "Bunnpris":  {
+                                                  "navn":  "KIDNEYBØNNER 380g first price",
+                                                  "pris":  7.9,
+                                                  "g":  380,
+                                                  "avvik":  false,
+                                                  "dato":  "2026-12-18"
+                                              },
+                                 "Europris":  {
+                                                  "navn":  "Kidneybønner røde 400 g Taste of Nature",
+                                                  "pris":  19.9,
+                                                  "g":  400,
+                                                  "avvik":  false,
+                                                  "dato":  "2026-12-18"
+                                              },
+                                 "Spar":  {
+                                              "navn":  "Kidneybønner 380g First Price",
+                                              "pris":  7.9,
+                                              "g":  380,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                 "Meny":  {
+                                              "navn":  "Kidneybønner 380g First Price",
+                                              "pris":  7.9,
+                                              "g":  380,
+                                              "avvik":  false,
+                                              "dato":  "2026-12-18"
+                                          },
+                                 "Joker":  {
+                                               "navn":  "Kidneybønner 380g First Price",
+                                               "pris":  9.9,
+                                               "g":  380,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18"
+                                           }
+                             },
+                  "mais":  {
+                               "Oda":  {
+                                           "navn":  "Prima Lavpris Maiskorn i lake, 340 g",
+                                           "pris":  9.9,
+                                           "g":  340,
+                                           "avvik":  false,
+                                           "dato":  "2026-12-18",
+                                           "id":  65878
+                                       },
+                               "Joker":  {
+                                             "navn":  "Maiskorn 150g Vilje",
+                                             "pris":  16.9,
+                                             "g":  150,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18"
+                                         },
+                               "Bunnpris":  {
+                                                "navn":  "MAISKORN 340 g First Price",
+                                                "pris":  9.9,
+                                                "g":  340,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                               "Meny":  {
+                                            "navn":  "Maiskorn 340g First Price",
+                                            "pris":  9.9,
+                                            "g":  340,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        },
+                               "Spar":  {
+                                            "navn":  "Maiskorn 340g First Price",
+                                            "pris":  9.9,
+                                            "g":  340,
+                                            "avvik":  false,
+                                            "dato":  "2026-12-18"
+                                        }
+                           },
+                  "ananas":  {
+                                 "Oda":  {
+                                             "navn":  "Prima Lavpris Ananas i biter, 567 g",
+                                             "pris":  24.9,
+                                             "g":  567,
+                                             "avvik":  false,
+                                             "dato":  "2026-12-18",
+                                             "id":  16311
+                                         },
+                                 "Kiwi":  {
+                                              "navn":  "Cevita Ananas i biter 400 g",
+                                              "pris":  39.9,
+                                              "g":  400,
+                                              "avvik":  false,
+                                              "dato":  "2026-11-23"
+                                          }
+                             },
+                  "tacosaus":  {
+                                   "Oda":  {
+                                               "navn":  "R Tacosaus Medium, Medium, 230 g",
+                                               "pris":  5.9,
+                                               "g":  230,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18",
+                                               "id":  53289
+                                           },
+                                   "Bunnpris":  {
+                                                    "navn":  "TACOSAUS MEDIUM 230 g Santa Maria",
+                                                    "pris":  24.9,
+                                                    "g":  230,
+                                                    "avvik":  false,
+                                                    "dato":  "2026-12-18"
+                                                }
+                               },
+                  "tortilla":  {
+                                   "Oda":  {
+                                               "navn":  "Prima Lavpris Tortillas Hvete, 12stk, Hvete, 12stk, 480 g",
+                                               "pris":  13.4,
+                                               "g":  480,
+                                               "avvik":  false,
+                                               "dato":  "2026-12-18",
+                                               "id":  68781
+                                           },
+                                   "Joker":  {
+                                                 "navn":  "Tortilla 8pk 320g First Price",
+                                                 "pris":  12.9,
+                                                 "g":  320,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             },
+                                   "Bunnpris":  {
+                                                    "navn":  "TORTILLAS 8 PK 320 g First Price",
+                                                    "pris":  13.9,
+                                                    "g":  320,
+                                                    "avvik":  false,
+                                                    "dato":  "2026-12-18"
+                                                },
+                                   "Meny":  {
+                                                "navn":  "Tortilla 8pk 320g First Price",
+                                                "pris":  5,
+                                                "g":  320,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            },
+                                   "Spar":  {
+                                                "navn":  "Tortillas Medium Super Soft 8stk 326g Old El Paso",
+                                                "pris":  29.9,
+                                                "g":  326,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            }
+                               }
+              }
+}

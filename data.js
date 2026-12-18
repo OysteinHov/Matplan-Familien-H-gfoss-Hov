@@ -22,8 +22,8 @@ const ING = {
   mozzarella:  { n: 'Mozzarella', kat: 'Meieri og egg', k: 240, p: 18, c: 1, f: 18, pk: 125 },
   revetost:    { n: 'Revet ost', kat: 'Meieri og egg', k: 340, p: 27, c: 0, f: 26 },
   parmesan:    { n: 'Parmesan', kat: 'Meieri og egg', k: 400, p: 33, c: 0, f: 29 },
-  romme:       { n: 'Lett rømme (10 %)', kat: 'Meieri og egg', k: 120, p: 3, c: 4, f: 10 },
-  creme:       { n: 'Lett crème fraîche (18 %)', kat: 'Meieri og egg', k: 190, p: 2.6, c: 3.5, f: 18 },
+  romme:       { n: 'Lettrømme (17 %)', kat: 'Meieri og egg', k: 175, p: 2.8, c: 3.6, f: 17 },
+  creme:       { n: 'Lett crème fraîche (17 %)', kat: 'Meieri og egg', k: 185, p: 2.6, c: 3.5, f: 17 },
   melk:        { n: 'Lettmelk', kat: 'Meieri og egg', k: 40, p: 3.5, c: 4.5, f: 0.5, unit: 'dl', per: 100 },
   egg:         { n: 'Egg', kat: 'Meieri og egg', k: 143, p: 12.5, c: 0.7, f: 10, unit: 'stk', per: 60 },
 
@@ -67,6 +67,60 @@ const ING = {
   ketchup:     { n: 'Ketchup', kat: 'Krydder og sauser', k: 100, p: 1.5, c: 23, f: 0.2, basis: true },
   sweetchili:  { n: 'Sweet chili-saus', kat: 'Krydder og sauser', k: 200, p: 0.3, c: 48, f: 0.3, basis: true },
 };
+
+// ------------------------------------------------------------
+// Oda-lenker i handlelisten.
+// Tall  = produktnummer hos Oda (lenken går rett til varen).
+// Tekst = søk hos Oda (brukes til vi har valgt en bestemt vare).
+// Vanlige råvarer: billigste aktuelle vare hos Oda, sjekket 18.12.2026.
+// Kjøtt, fisk og ost: valgt for kvalitet, godkjent av brukeren 18.12.2026.
+// ------------------------------------------------------------
+const ODA = {
+  // Kjøtt, fisk og ost
+  kylling: 66899,     // Ytterøy kyllingfilet, saktevoksende, 400 g
+  deig: 70184,        // Gilde karbonadedeig 100 % storfe 5 %, 400 g
+  torsk: 30050,       // Domstein torskefilet uten skinn, fersk, ca. 400 g
+  fiskeboller: 20890, // Vesteraalens fiskeboller 800 g
+  reker: 70043,       // Lerøy Raske reker, spiseklare, 200 g
+  bacon: 517,         // Gilde Smårettbacon 180 g
+  feta: 4480,         // Apetina Classic 200 g
+  mozzarella: 4384,   // Valgrande fersk mozzarella 125 g
+  // Meieri og egg
+  revetost: 30076,   // Prima Lavpris revet ost 500 g
+  parmesan: 69651,   // Delivida Grana Padano 125 g
+  romme: 3697,       // Q Lettrømme 17 % 300 g
+  creme: 64626,      // Q Lett crème fraîche 17 % 300 g
+  melk: 446,         // Tine Lettmelk 0,5 % 1 l
+  egg: 69366,        // Prior egg 6 stk
+  // Frukt og grønt
+  cherry: 63848,     // Cherrytomater Vår Laveste Pris 250 g
+  hvitlok: 'hvitløk',
+  lok: 19627,        // Gul løk Vår Laveste Pris 1 kg
+  paprika: 27626,    // Stor paprika rød 2 stk
+  brokkoli: 27256,   // Brokkoli Vår Laveste Pris
+  spinat: 26252,     // Babyspinat 100 g
+  salat: 39172,      // Isbergsalat Vår Laveste Pris
+  avokado: 9452,     // Avokado modnet 2 stk
+  poteter: 27048,    // Mandelpoteter Vår Laveste Pris 2 kg
+  gulrot: 9212,      // Gulrøtter 1 kg
+  // Frysevarer
+  wok: 62054,        // REMA Norsk wokblanding 500 g
+  erter: 67495,      // Erter 500 g
+  // Hermetikk og glass
+  knust: 8474,       // REMA Grovhakkede tomater 400 g
+  kidney: 66137,     // REMA Kidneybønner 400 g
+  mais: 65878,       // Prima Lavpris maiskorn 340 g
+  ananas: 16311,     // Prima Lavpris ananas i biter 567 g
+  tacosaus: 53289,   // REMA Tacosaus medium 230 g
+  // Brød
+  tortilla: 68781,   // Prima Lavpris tortillas 12 stk
+};
+
+function odaUrl(key) {
+  const v = ODA[key];
+  if (typeof v === 'number') return `https://oda.com/no/products/${v}/`;
+  return 'https://oda.com/no/search/products/?q=' + encodeURIComponent(v || ING[key].n.split('/')[0].split('(')[0].trim());
+}
 
 const OPPSKRIFTER = [
   {

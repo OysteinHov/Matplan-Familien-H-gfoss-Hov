@@ -1,5 +1,5 @@
 // Gjør at appen åpner selv uten nett. Henter alltid nyeste versjon når det er nett.
-const CACHE = 'matplan-v2';
+const CACHE = 'matplan-v6';
 const FILES = ['./', 'index.html', 'app.js', 'data.js', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

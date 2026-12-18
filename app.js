@@ -99,6 +99,10 @@ function fmtAmount(key, g, shop) {
   else r = Math.max(5, Math.round(g / 5) * 5);
   return r >= 1000 ? (r / 1000).toLocaleString('nb-NO') + ' kg' : r + ' g';
 }
+function odaLink(k) {
+  const search = typeof ODA[k] !== 'number';
+  return `<a class="oda" href="${odaUrl(k)}" target="_blank" rel="noopener" title="${search ? 'Søk hos Oda' : 'Åpne varen hos Oda'}">${search ? '🔍 Oda' : 'Oda ↗'}</a>`;
+}
 function macroBox(t) {
   return `<div class="macros">
     <div class="m ${t.k < MAL.k - 70 ? 'low' : ''}"><b>${n0(t.k)}</b><span>kcal</span></div>
@@ -126,12 +130,12 @@ const view = document.getElementById('view');
 
 function render() {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  const titles = { uke: 'Ukens middager', handle: 'Handleliste', retter: 'Retter og karakterer', innst: 'Innstillinger' };
+  const titles = { uke: 'Ukens middager', handle: 'Handleliste', priser: 'Priser', retter: 'Retter og karakterer', innst: 'Innstillinger' };
   document.getElementById('title').textContent = titles[tab];
   const created = new Date(S.plan.created);
-  document.getElementById('sub').textContent = tab === 'uke' || tab === 'handle'
+  document.getElementById('sub').textContent = tab === 'uke' || tab === 'handle' || tab === 'priser'
     ? `Plan laget ${created.toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' })} · ${VOKSNE} voksne` : '';
-  view.innerHTML = ({ uke: viewWeek, handle: viewShop, retter: viewRecipes, innst: viewSettings })[tab]();
+  view.innerHTML = ({ uke: viewWeek, handle: viewShop, priser: viewPrices, retter: viewRecipes, innst: viewSettings })[tab]();
   window.scrollTo(0, 0);
 }
 
@@ -181,23 +185,138 @@ function viewShop() {
   const checked = S.checked[S.plan.id] || {};
   const buy = Object.keys(sum).filter(k => !S.staples.includes(k));
   const home = Object.keys(sum).filter(k => S.staples.includes(k));
-  let h = `<div class="small" style="margin:8px 4px">For ${ANTALL} middager til ${VOKSNE} voksne. Mengdene er rundet litt opp.</div>
+  let h = `<div class="small" style="margin:8px 4px">For ${ANTALL} middager til ${VOKSNE} voksne. Mengdene er rundet litt opp.
+    Trykk <b>Oda ↗</b> for å åpne varen hos Oda og legge den i kurven. <b>🔍 Oda</b> åpner et søk.</div>
     <div class="row" style="margin:0 0 4px"><button class="btn pri" data-act="copy">📋 Kopier listen</button></div>`;
   for (const kat of KAT_REKKE) {
     const items = buy.filter(k => ING[k].kat === kat).sort((a, b) => ING[a].n.localeCompare(ING[b].n, 'nb'));
     if (!items.length) continue;
     h += `<h2>${kat}</h2><div class="list">` + items.map(k =>
       `<label class="${checked[k] ? 'done' : ''}"><input type="checkbox" data-act="check" data-k="${k}" ${checked[k] ? 'checked' : ''}>
-        <span>${ING[k].n}</span><span class="qty">${fmtAmount(k, sum[k], true)}</span></label>`).join('') + '</div>';
+        <span>${ING[k].n}</span><span class="qty">${fmtAmount(k, sum[k], true)}</span>${odaLink(k)}</label>`).join('') + '</div>';
   }
   if (home.length) {
     h += `<h2>Basisvarer dere har hjemme</h2>
       <div class="small" style="margin:0 4px 6px">Ikke med på listen. Sjekk at det er nok:</div><div class="list">` +
       home.sort((a, b) => ING[a].n.localeCompare(ING[b].n, 'nb')).map(k =>
-        `<label><span>${ING[k].n}</span><span class="qty">${fmtAmount(k, sum[k], true)}</span></label>`).join('') + '</div>';
+        `<label><span>${ING[k].n}</span><span class="qty">${fmtAmount(k, sum[k], true)}</span>${odaLink(k)}</label>`).join('') + '</div>';
   }
   return h;
 }
+
+// ---------- priser ----------
+let PRICES = null;
+const kr = x => Math.round(x).toLocaleString('nb-NO') + ' kr';
+function packCost(item, need) {
+  const packs = Math.max(1, Math.ceil(need / item.g - 0.05));
+  return { packs, cost: packs * item.pris };
+}
+
+function viewPrices() {
+  if (!PRICES) {
+    return `<div class="card"><div class="name">Ingen priser ennå</div>
+      <div class="small">Prisene hentes automatisk hver lørdag. Har dere nettopp satt det opp, vent til første kjøring er ferdig.</div></div>`;
+  }
+  const sum = shoppingItems();
+  const keys = Object.keys(sum).filter(k => !S.staples.includes(k));
+  const V = PRICES.varer || {};
+  const oda = {};
+  keys.forEach(k => { const it = (V[k] || {}).Oda; if (it) oda[k] = packCost(it, sum[k]).cost; });
+  const odaKeys = Object.keys(oda);
+  const odaSum = odaKeys.reduce((a, k) => a + oda[k], 0);
+  const dato = new Date(PRICES.oppdatert).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' });
+
+  // Vare i butikk s, men bare hvis det er samme kvalitet (ikke «avvik»)
+  const get = (k, s) => { const it = (V[k] || {})[s]; return it && !it.avvik ? it : null; };
+  // Sammenligning per butikk, på de varene både butikken og Oda har
+  const others = (PRICES.butikker || []).filter(s => s !== 'Oda');
+  const rows = others.map(s => {
+    const common = odaKeys.filter(k => get(k, s));
+    const sumS = common.reduce((a, k) => a + packCost(V[k][s], sum[k]).cost, 0);
+    const sumO = common.reduce((a, k) => a + oda[k], 0);
+    return { s, n: common.length, sumS, sumO, diff: sumS - sumO, pct: sumO ? (sumS - sumO) / sumO * 100 : 0 };
+  }).filter(r => r.n > 0)
+    .sort((a, b) => ((a.n < keys.length * 0.6) - (b.n < keys.length * 0.6)) || a.pct - b.pct);
+
+  let h = `<div class="small" style="margin:8px 4px">Priser hentet ${dato}. Gjelder handlelisten for denne uka (${keys.length} varer, uten basisvarer).</div>
+    <div class="card"><div class="day">Oda</div>
+      <div class="name">${kr(odaSum)}</div>
+      <div class="small">${odaKeys.length} av ${keys.length} varer har Oda-pris. Hele pakker, slik du må kjøpe dem.</div></div>
+    <h2>Samme handlekurv i andre butikker</h2>`;
+  if (!rows.length) {
+    h += `<div class="card small">Ingen priser fra andre butikker ennå. Det krever en Kassalapp-nøkkel i GitHub (se guiden).</div>`;
+  } else {
+    h += '<div class="list">' + rows.map(r => {
+      const sign = r.diff > 0 ? '+' : r.diff < 0 ? '−' : '';
+      const col = r.diff > 0 ? '#9A3B12' : r.diff < 0 ? 'var(--acc)' : 'var(--muted)';
+      const svak = r.n < keys.length * 0.6;
+      return `<label style="flex-wrap:wrap${svak ? ';opacity:.6' : ''}"><span><b>${r.s}</b><br><span class="small">${r.n} av ${keys.length} varer funnet${svak ? ' – for få til å sammenligne godt' : ''}</span></span>
+        <span class="qty" style="color:${col};font-weight:600">${sign}${kr(Math.abs(r.diff))}<br><span class="small">${sign}${Math.abs(r.pct).toFixed(0)} % mot Oda</span></span></label>`;
+    }).join('') + '</div><div class="small" style="margin:6px 4px">Hver butikk sammenlignes med Oda på de varene begge har. Kjøtt og fisk telles bare med når butikken har samme kvalitet som Oda-valget. Resten er billigste tilsvarende vare.</div>';
+  }
+
+  // Analyse: hvor lønner det seg å kjøpe hver vare?
+  const greit = [], billigere = [], mangler = [];
+  keys.forEach(k => {
+    if (oda[k] === undefined) { mangler.push(k); return; }
+    let best = null;
+    others.forEach(s => {
+      const it = get(k, s); if (!it) return;
+      const c = packCost(it, sum[k]).cost;
+      if (!best || c < best.c) best = { s, c, it };
+    });
+    const spar = best ? oda[k] - best.c : 0;
+    if (best && spar >= 10 && spar / oda[k] >= 0.15) billigere.push({ k, best, spar });
+    else greit.push({ k, best, spar });
+  });
+  billigere.sort((a, b) => b.spar - a.spar);
+  const totSpar = billigere.reduce((a, x) => a + x.spar, 0);
+  const perButikk = {};
+  billigere.forEach(x => { perButikk[x.best.s] = (perButikk[x.best.s] || 0) + x.spar; });
+
+  h += `<h2>Hvor lønner det seg å handle?</h2>`;
+  if (!others.length) {
+    h += `<div class="card small">Analysen kommer når det finnes priser fra andre butikker.</div>`;
+  } else {
+    h += `<div class="card"><div class="small">${billigere.length
+      ? `Kjøper dere de ${billigere.length} varene under et annet sted, sparer dere ca. <b>${kr(totSpar)}</b> denne uka (${Object.entries(perButikk).map(([s, v]) => `${s}: ${kr(v)}`).join(', ')}). Om det er verdt en ekstra butikktur, avgjør dere.`
+      : 'Alle varene på lista er greie å kjøpe på Oda denne uka. Ingen andre butikker er tydelig billigere.'}</div>
+      <div class="small" style="margin-top:6px">«Tydelig billigere» betyr minst 10 kr og 15 % billigere for mengden dere trenger.</div></div>`;
+    if (billigere.length) {
+      h += `<div class="list">` + billigere.map(x =>
+        `<label style="flex-wrap:wrap"><span>${ING[x.k].n}<br><span class="small">${x.best.s}: ${x.best.it.navn}${x.best.it.avvik ? ' (annen kvalitet)' : ''}</span></span>
+          <span class="qty" style="color:var(--acc);font-weight:600">spar ${kr(x.spar)}</span></label>`).join('') + '</div>';
+    }
+    h += `<h2>Greit å kjøpe på Oda</h2><div class="list">` + greit.map(x =>
+      `<label><span>${ING[x.k].n}</span><span class="qty">${kr(oda[x.k])}${x.best && x.spar > 0 ? ` <span class="small">(${x.best.s} ${kr(x.spar)} billigere)</span>` : ''}</span></label>`).join('') + '</div>';
+  }
+  // Kjøtt/fisk som andre butikker bare har i annen kvalitet
+  const annen = [];
+  keys.forEach(k => {
+    if (oda[k] === undefined) return;
+    let b = null;
+    others.forEach(s => {
+      const it = (V[k] || {})[s]; if (!it || !it.avvik) return;
+      const c = packCost(it, sum[k]).cost;
+      if (c < oda[k] && (!b || c < b.c)) b = { s, c, it };
+    });
+    if (b) annen.push({ k, b });
+  });
+  if (annen.length) {
+    h += `<h2>Billigere, men annen kvalitet</h2>
+      <div class="small" style="margin:0 4px 6px">Ikke regnet med over, fordi kvaliteten ikke er den samme som Oda-valget (for eksempel fryst i stedet for fersk, eller vanlig i stedet for saktevoksende kylling).</div>
+      <div class="list">` + annen.map(x =>
+      `<label style="flex-wrap:wrap"><span>${ING[x.k].n}<br><span class="small">${x.b.s}: ${x.b.it.navn}</span></span>
+        <span class="qty">${kr(oda[x.k] - x.b.c)} billigere</span></label>`).join('') + '</div>';
+  }
+  if (mangler.length) h += `<div class="small" style="margin:8px 4px">Mangler Oda-pris: ${mangler.map(k => ING[k].n).join(', ')}.</div>`;
+  h += `<div class="small" style="margin:10px 4px">Priskilde: ${PRICES.kilde}. Prisene er veiledende og kan avvike fra butikken, for eksempel ved tilbud eller medlemspriser.</div>`;
+  return h;
+}
+
+fetch('prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(p => {
+  PRICES = p; if (tab === 'priser') render();
+}).catch(() => {});
 
 function viewRecipes() {
   const list = [...OPPSKRIFTER].sort((a, b) => score(b.id) - score(a.id));

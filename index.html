@@ -60,6 +60,7 @@
   .list label.done span:first-of-type { text-decoration: line-through; color: var(--muted); }
   .list input { width: 20px; height: 20px; accent-color: var(--acc); flex: none; }
   .qty { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .oda { flex: none; margin-left: 4px; padding: 6px 10px; border-radius: 8px; background: var(--acc2); color: var(--acc); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .small { font-size: 13px; color: var(--muted); line-height: 1.45; }
   select { font: inherit; font-size: 15px; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
   .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
@@ -75,8 +76,9 @@
 <nav>
   <button data-tab="uke" class="on"><span class="i">🍽️</span>Uke</button>
   <button data-tab="handle"><span class="i">🛒</span>Handleliste</button>
+  <button data-tab="priser"><span class="i">💰</span>Priser</button>
   <button data-tab="retter"><span class="i">⭐</span>Retter</button>
-  <button data-tab="innst"><span class="i">⚙️</span>Innstillinger</button>
+  <button data-tab="innst"><span class="i">⚙️</span>Innstill.</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script src="data.js"></script>
