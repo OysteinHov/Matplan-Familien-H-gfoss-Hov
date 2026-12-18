@@ -1,6 +1,6 @@
 {
-    "oppdatert":  "2026-12-18T17:06:17",
-    "kilde":  "Oda (oda.com) og Kassalapp (kassal.app)",
+    "oppdatert":  "2026-12-18T19:51:29",
+    "kilde":  "Oda (oda.com), Kassalapp (kassal.app) og REMA 1000 (rema.no, Laast pris)",
     "butikker":  [
                      "Bunnpris",
                      "Europris",
@@ -8,6 +8,7 @@
                      "Kiwi",
                      "Meny",
                      "Oda",
+                     "REMA 1000",
                      "Spar"
                  ],
     "varer":  {
@@ -336,7 +337,14 @@
                                              "g":  300,
                                              "avvik":  false,
                                              "dato":  "2026-12-18"
-                                         }
+                                         },
+                                "REMA 1000":  {
+                                                  "navn":  "TINE LETTRØMME 17%, 300 g",
+                                                  "pris":  22.4,
+                                                  "g":  300,
+                                                  "avvik":  false,
+                                                  "dato":  "2026-12-18"
+                                              }
                             },
                   "creme":  {
                                 "Oda":  {
@@ -419,7 +427,14 @@
                                              "g":  1750,
                                              "avvik":  false,
                                              "dato":  "2026-12-18"
-                                         }
+                                         },
+                               "REMA 1000":  {
+                                                 "navn":  "Q LETTMELK 0.5%, 1,75 l",
+                                                 "pris":  29.9,
+                                                 "g":  1750,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             }
                            },
                   "egg":  {
                               "Oda":  {
@@ -457,7 +472,14 @@
                                            "g":  1080,
                                            "avvik":  false,
                                            "dato":  "2026-12-18"
-                                       }
+                                       },
+                              "REMA 1000":  {
+                                                "navn":  "EGG 6PK M/L/XL R, 402 g",
+                                                "pris":  26.9,
+                                                "g":  360,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            }
                           },
                   "cherry":  {
                                  "Oda":  {
@@ -769,7 +791,14 @@
                                            "g":  425,
                                            "avvik":  false,
                                            "dato":  "2026-12-18"
-                                       }
+                                       },
+                              "REMA 1000":  {
+                                                "navn":  "NORSK WOKBLANDING, 500 g",
+                                                "pris":  20.5,
+                                                "g":  500,
+                                                "avvik":  false,
+                                                "dato":  "2026-12-18"
+                                            }
                           },
                   "erter":  {
                                 "Oda":  {
@@ -942,7 +971,14 @@
                                             "g":  340,
                                             "avvik":  false,
                                             "dato":  "2026-12-18"
-                                        }
+                                        },
+                               "REMA 1000":  {
+                                                 "navn":  "MAISKORN, 340 g",
+                                                 "pris":  12.9,
+                                                 "g":  340,
+                                                 "avvik":  false,
+                                                 "dato":  "2026-12-18"
+                                             }
                            },
                   "ananas":  {
                                  "Oda":  {
@@ -1014,7 +1050,14 @@
                                                 "g":  326,
                                                 "avvik":  false,
                                                 "dato":  "2026-12-18"
-                                            }
+                                            },
+                                   "REMA 1000":  {
+                                                     "navn":  "TORTILLAS 6PK, 370g",
+                                                     "pris":  17.9,
+                                                     "g":  370,
+                                                     "avvik":  false,
+                                                     "dato":  "2026-12-18"
+                                                 }
                                }
               }
 }
